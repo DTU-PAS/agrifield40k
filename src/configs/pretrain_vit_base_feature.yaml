@@ -1,0 +1,50 @@
+training:
+  batch_size: 128
+  epochs: 200
+  accum_iter: 1
+  device: "cuda"
+  seed: 0
+  resume: ""
+  save_interval: 20
+  num_workers: 8
+  pin_mem: true
+
+model:
+  model: "mae_vit_base_patch16_dec512d8b"
+  input_size: 224
+  mask_ratio: 0.75
+  objective: "feature"
+  norm_pix_loss: false
+  # ImageNet MAE ViT-B/16 with decoder (see README)
+  checkpoint_path: "checkpoints/mae_visualize_vit_base.pth"
+  # DINOv3 ViT-L/16 teacher (see README)
+  teacher_weights: "checkpoints/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth"
+  adapter_dim: 512
+  train_adapter: true
+  train_norm: true
+
+optimizer:
+  lr: 0.0001
+  weight_decay: 0.01
+  min_lr: 0.0
+  warmup_epochs: 5
+
+dataset:
+  # Local image folders
+  source: "local"
+  train_data_path: "data/train"
+  val_data_path: "data/val"
+  # Or a Hugging Face dataset with an "image" column:
+  # source: "huggingface"
+  # hf_repo_id: "dtu-pcas/AgriField-40K"
+  # hf_train_split: "train"
+  # hf_val_split: "validation"
+
+logging:
+  output_dir: "./output_dir"
+  log_stats_freq: 200
+
+wandb:
+  use_wandb: false
+  wandb_project: "agrimae"
+  wandb_run_name: "agrimae_vit_base_feature"

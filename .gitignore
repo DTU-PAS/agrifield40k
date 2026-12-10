@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+
+# Data, weights and run outputs
+data/
+checkpoints/
+output_dir/
+wandb/
+*.pth
